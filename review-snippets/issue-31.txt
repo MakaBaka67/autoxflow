@@ -1,0 +1,21 @@
+# 31. Sanitize webhook headers
+
+File: api/routes/webhooks.py or the corresponding webhook handler.
+SENSITIVE_HEADERS = {
+    "authorization",
+    "proxy-authorization",
+    "cookie",
+    "set-cookie",
+    "x-api-key",
+    "x-auth-token"
+}
+
+def sanitize_headers(headers):
+    return {
+        key: (
+            "[REDACTED]"
+            if key.lower() in SENSITIVE_HEADERS
+            else value
+        )
+        for key, value in headers.items()
+    }
