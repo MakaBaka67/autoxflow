@@ -1,0 +1,12 @@
+﻿# 39. Commit before retry dispatch
+
+db.add(retry_execution)
+
+await db.commit()
+await db.refresh(retry_execution)
+
+execute_workflow_task.delay(
+    str(retry_execution.id)
+)
+
+Both dispatch fixes also need recovery for broker failures after a successful commit.
