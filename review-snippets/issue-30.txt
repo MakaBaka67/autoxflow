@@ -1,0 +1,17 @@
+# 30. Reject non-global IP addresses
+
+import ipaddress
+
+def validate_destination_ip(address):
+    ip = ipaddress.ip_address(address)
+
+    if isinstance(ip, ipaddress.IPv6Address):
+        if ip.ipv4_mapped:
+            ip = ip.ipv4_mapped
+
+    if not ip.is_global or ip.is_multicast:
+        raise ValueError(
+            "Non-public destination is prohibited"
+        )
+
+    return ip
