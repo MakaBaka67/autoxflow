@@ -1,0 +1,10 @@
+# 20. Preserve explicitly empty lists
+
+items = config.get(
+    "items",
+    input_data.get("items", [])
+)
+
+if not isinstance(items, list):
+    items = [items]
+Apply this to core_foreach, core_filter and core_split_in_batches.
